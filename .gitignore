@@ -1,0 +1,12 @@
+# Fabriqué automatiquement
+node_modules/
+dist/
+.astro/
+.DS_Store
+
+# Notes privées et images originales : restent sur mon Mac
+CLAUDE.md
+feuille-de-route.md
+critiques-de-depart.md
+Images collage/
+.claude/
