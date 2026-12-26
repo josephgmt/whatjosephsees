@@ -1,3 +1,10 @@
+---
+import { getCollection } from 'astro:content';
+
+// Seulement les critiques publiques, de la plus récente à la plus ancienne.
+const reviews = (await getCollection('reviews', ({ data }) => data.public))
+  .sort((a, b) => b.data.seen_on.valueOf() - a.data.seen_on.valueOf());
+---
 <!doctype html>
 <html lang="en">
   <head>
@@ -8,5 +15,14 @@
   <body>
     <h1>What Joseph Sees</h1>
     <p>Notes on the cultural landscapes I experience</p>
+    <!-- Liste provisoire, remplacée par le collage à l'étape 3 -->
+    <ul>
+      {reviews.map(({ data }) => (
+        <li>
+          <strong>{data.title}</strong>, {data.creator} ({data.type}){data.rating != null && `, ${data.rating}/5`}<br />
+          {data.headline}
+        </li>
+      ))}
+    </ul>
   </body>
 </html>
