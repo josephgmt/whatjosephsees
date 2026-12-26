@@ -1,0 +1,26 @@
+---
+// Fabrique /reviews/ (toutes les critiques) et une page par catégorie (/reviews/film/, etc.).
+import Columns from '../../layouts/Columns.astro';
+import ReviewCard from '../../components/ReviewCard.astro';
+import { categories, getReviews, url } from '../../lib/reviews';
+
+export const getStaticPaths = () => [
+  { params: { category: undefined }, props: { category: undefined } },
+  ...categories.map((category) => ({ params: { category: category.slug }, props: { category } })),
+];
+
+const { category } = Astro.props;
+const reviews = (await getReviews()).filter((r) => !category || r.data.type === category.slug);
+
+const items = categories.map(({ slug, label }) => ({
+  label, href: url(`reviews/${slug}/`), current: slug === category?.slug,
+}));
+const crumbs = category
+  ? [{ label: 'Reviews', href: url('reviews/') }, { label: category.label }]
+  : [{ label: 'Reviews' }];
+---
+<Columns title={category ? `${category.label} reviews` : 'Reviews'} section="reviews" items={items} crumbs={crumbs}>
+  <h1 class="sr-only">{category ? `${category.label} reviews` : 'All reviews'}</h1>
+  {reviews.map((review) => <ReviewCard review={review} />)}
+  {reviews.length === 0 && <p>No reviews here yet.</p>}
+</Columns>

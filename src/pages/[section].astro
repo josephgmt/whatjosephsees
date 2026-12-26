@@ -1,6 +1,6 @@
 ---
 // Les 3 rubriques qui viendront plus tard partagent cette page « Coming soon ».
-import Base from '../layouts/Base.astro';
+import Columns from '../layouts/Columns.astro';
 
 export const getStaticPaths = () => [
   { params: { section: 'projects' }, props: { title: 'My projects' } },
@@ -8,11 +8,12 @@ export const getStaticPaths = () => [
   { params: { section: 'about' }, props: { title: 'About me' } },
 ];
 const { title } = Astro.props;
+const { section } = Astro.params;
 ---
-<Base title={title}>
-  <main style="padding: 40px 24px">
-    <a href={import.meta.env.BASE_URL}>Home</a>
-    <h1>{title}</h1>
-    <p>Coming soon</p>
-  </main>
-</Base>
+<Columns title={title} section={section} crumbs={[{ label: title }]}>
+  <h1>Coming soon</h1>
+</Columns>
+
+<style>
+  h1 { margin: 0; font-size: clamp(34px, 3.5vw, 50px); font-weight: 300; }
+</style>

@@ -27,4 +27,6 @@ const { title } = Astro.props;
     color: #1d1d1f;
     background: #fff;
   }
+  /* Texte lu par les lecteurs d'écran, mais invisible */
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 </style>
