@@ -1,28 +1,90 @@
 ---
-import { getCollection } from 'astro:content';
-
-// Seulement les critiques publiques, de la plus récente à la plus ancienne.
-const reviews = (await getCollection('reviews', ({ data }) => data.public))
-  .sort((a, b) => b.data.seen_on.valueOf() - a.data.seen_on.valueOf());
+import Base from '../layouts/Base.astro';
+import Collage from '../components/Collage.astro';
+import Nav from '../components/Nav.astro';
 ---
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>What Joseph Sees</title>
-  </head>
-  <body>
-    <h1>What Joseph Sees</h1>
-    <p>Notes on the cultural landscapes I experience</p>
-    <!-- Liste provisoire, remplacée par le collage à l'étape 3 -->
-    <ul>
-      {reviews.map(({ data }) => (
-        <li>
-          <strong>{data.title}</strong>, {data.creator} ({data.type}){data.rating != null && `, ${data.rating}/5`}<br />
-          {data.headline}
-        </li>
-      ))}
-    </ul>
-  </body>
-</html>
+<Base>
+  <main>
+    <Collage />
+    <div class="shade"></div>
+    <div class="nav"><Nav /></div>
+    <div class="title">
+      <div class="wordmark">
+        <span class="shadow" aria-hidden="true">What Joseph Sees</span>
+        <h1>What Joseph Sees</h1>
+      </div>
+      <p>Notes on the cultural landscapes I experience</p>
+    </div>
+  </main>
+</Base>
+
+<style>
+  main {
+    position: relative;
+    height: 100vh;
+    height: 100svh;
+    min-height: 360px;
+    overflow: hidden;
+    background: #1d1d1f;
+  }
+  /* isolate : garde les images du collage derrière tout le reste */
+  main > :global(.collage) { isolation: isolate; }
+  .shade {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, rgb(0 0 0 / 0.45), rgb(0 0 0 / 0.1));
+  }
+  .nav { position: absolute; top: 28px; left: 0; z-index: 1; }
+  .title {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0 16px;
+    text-align: center;
+    pointer-events: none;
+  }
+  .wordmark {
+    position: relative;
+    font-size: clamp(56px, 8.6vw, 170px);
+    line-height: 1.05;
+    text-transform: uppercase;
+  }
+  /* Lettres détourées : contour blanc de 4 px dont le remplissage noir cache la moitié
+     intérieure (restent 2 px). Le mode « screen » rend ensuite le noir transparent. */
+  h1 {
+    margin: 0;
+    font: inherit;
+    color: #000;
+    -webkit-text-stroke: 4px #fff;
+    paint-order: stroke fill;
+    mix-blend-mode: screen;
+  }
+  .shadow {
+    position: absolute;
+    inset: 0;
+    color: transparent;
+    text-shadow: 0 2px 10px rgb(0 0 0 / 0.55);
+  }
+  p {
+    margin: 20px 0 0;
+    padding: 6px 14px;
+    font-size: 20px;
+    line-height: 1.4;
+    text-wrap: balance;
+    color: #fff;
+    background: rgb(0 0 0 / 0.6);
+  }
+  @media (max-width: 600px) {
+    .title { padding-top: 190px; }
+    p { font-size: 17px; }
+  }
+  /* Téléphone tenu à l'horizontale : titre en bas, sous les boutons */
+  @media (max-height: 520px) and (min-width: 601px) {
+    .nav { top: 10px; }
+    .title { justify-content: flex-end; padding-bottom: 16px; }
+    p { margin-top: 8px; font-size: 17px; }
+  }
+</style>

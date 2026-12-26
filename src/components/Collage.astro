@@ -1,0 +1,77 @@
+---
+// Le collage : toutes les images de src/assets/collage/, réparties dans 6 colonnes.
+import { Image } from 'astro:assets';
+
+const files = import.meta.glob('../assets/collage/*.webp', { eager: true, import: 'default' });
+
+// Un « hasard » fixe, calculé à partir du nom : le collage est le même à chaque fabrication.
+const random = (text) => {
+  let h = 2166136261;
+  for (const c of text) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+  h = Math.imul(h ^ (h >>> 15), 2246822507);
+  return ((h ^ (h >>> 13)) >>> 0) / 4294967296;
+};
+
+const tiles = Object.entries(files).map(([path, src]) => ({
+  src,
+  height: src.height / src.width,
+  order: random(path + 'order'),
+  angle: (random(path + 'angle') * 5 - 2.5).toFixed(2),   // de -2,5° à +2,5°
+  scale: (1.05 + random(path + 'scale') * 0.08).toFixed(3), // un peu trop grand = chevauchement
+}));
+
+// On place chaque image, de la plus haute à la plus basse, dans la colonne la moins remplie.
+const columns = Array.from({ length: 6 }, () => ({ height: 0, tiles: [] }));
+for (const tile of tiles.sort((a, b) => b.height - a.height || a.order - b.order)) {
+  const column = columns.reduce((min, c) => (c.height < min.height ? c : min));
+  column.tiles.push(tile);
+  column.height += tile.height;
+}
+for (const c of columns) c.tiles.sort((a, b) => a.order - b.order);
+
+// Les colonnes vont par deux : côte à côte sur ordinateur, l'une sous l'autre sur téléphone.
+const pairs = [[0, 5], [1, 4], [2, 3]].map((pair) => pair.map((i) => columns[i]));
+---
+<div class="collage" aria-hidden="true">
+  {pairs.map((pair) => (
+    <div class="pair">
+      {pair.map((column) => (
+        <div class="column">
+          {column.tiles.map(({ src, angle, scale, order }) => (
+            <Image
+              src={src}
+              alt=""
+              widths={[320, 480, 800]}
+              sizes="(max-aspect-ratio: 4/3) 36vw, 19vw"
+              loading="eager"
+              style={`transform: rotate(${angle}deg) scale(${scale}); z-index: ${Math.round(order * 10)}`}
+            />
+          ))}
+        </div>
+      ))}
+    </div>
+  ))}
+</div>
+
+<style>
+  .collage {
+    position: absolute;
+    inset: -2vmax;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+  .pair { flex: 1; display: flex; align-items: center; }
+  .column { flex: 1; min-width: 0; }
+  img {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: auto;
+    box-shadow: 0 3px 14px rgb(0 0 0 / 0.35);
+  }
+  @media (max-aspect-ratio: 4/3) {
+    .pair { flex-direction: column; }
+    .column { flex: none; width: 100%; }
+  }
+</style>
