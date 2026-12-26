@@ -1,0 +1,67 @@
+---
+// Crédits des images du collage. À compléter quand on ajoute une image.
+import Columns from '../layouts/Columns.astro';
+
+const credits = [
+  ['Music', [
+    'Air, Moon Safari',
+    'Air, The Virgin Suicides',
+    'Baxter Dury, Happy Soup',
+    'Dopamine, Chamber',
+    'Feu! Chatterton, Labyrinthe',
+    'Ghinzu, album cover',
+    'Lausse the Cat, The Mocking Stars',
+    'Nina Hagen, Was denn… Hits ’74–’95',
+    'Pink Floyd, The Dark Side of the Moon',
+    'The Strokes, Reality Awaits',
+  ]],
+  ['Film', [
+    'Aftersun, Charlotte Wells',
+    'Billy Elliot, Stephen Daldry',
+    'Slumdog Millionaire, Danny Boyle',
+  ]],
+  ['Books', [
+    'René Barjavel, La Nuit des temps (Pocket)',
+    'Marguerite Duras, Le Ravissement de Lol V. Stein (Gallimard)',
+    'Patti Smith, Just Kids',
+  ]],
+  ['Stage', [
+    'Allô Stella',
+    'Delay the Sadness, Théâtre du Rond-Point',
+    'Faust, Romeo Castellucci, Odéon',
+    'Les Idoles, Christophe Honoré, Théâtre de la Porte Saint-Martin',
+  ]],
+  ['Live', [
+    'Archive and JoyCut, USA + Canada 2026 tour poster',
+    'Radio Free Alice, band photo',
+    'Radio Free Alice, What’s In Between tour poster, Point Éphémère, Paris',
+    'Robert Hood at Basement',
+  ]],
+];
+---
+<Columns title="Image credits" section="credits" crumbs={[{ label: 'Image credits' }]}>
+  <h1>Image credits</h1>
+  <p>
+    The collage on the home page shows works I love. I did not make these images: the covers, posters
+    and photographs belong to their respective artists, photographers, publishers, labels, producers and venues.
+  </p>
+  <p>
+    If you own the rights to an image and would like a credit corrected or the image removed, please{' '}
+    <a href="https://github.com/josephgmt/josephgmt.github.io/issues">let me know here</a>.
+  </p>
+  {credits.map(([group, works]) => (
+    <section>
+      <h2>{group}</h2>
+      <ul>{works.map((work) => <li>{work}</li>)}</ul>
+    </section>
+  ))}
+</Columns>
+
+<style>
+  h1 { margin: 0 0 24px; font-size: clamp(30px, 3.4vw, 48px); font-weight: 300; }
+  h2 { margin: 32px 0 8px; font-size: 18px; font-weight: 500; }
+  p, li { max-width: 680px; font-size: 17px; line-height: 1.6; }
+  p { margin: 0 0 1em; }
+  ul { margin: 0; padding: 0; list-style: none; }
+  a { color: inherit; text-underline-offset: 4px; }
+</style>

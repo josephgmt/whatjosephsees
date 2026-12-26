@@ -1,6 +1,7 @@
 import { defineConfig, fontProviders } from 'astro/config';
 
 export default defineConfig({
+  site: 'https://josephgmt.github.io',
   // Lexend est téléchargée à la fabrication et servie par le site lui-même,
   // sans que les visiteurs passent par Google.
   fonts: [{

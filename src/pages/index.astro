@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Collage from '../components/Collage.astro';
 import Nav from '../components/Nav.astro';
+import { url } from '../lib/reviews';
 ---
 <Base>
   <main>
@@ -15,6 +16,7 @@ import Nav from '../components/Nav.astro';
       </div>
       <p>Notes on the cultural landscapes I experience</p>
     </div>
+    <a class="credits" href={url('credits/')}>Image credits</a>
   </main>
 </Base>
 
@@ -74,6 +76,15 @@ import Nav from '../components/Nav.astro';
     font-size: 20px;
     line-height: 1.4;
     text-wrap: balance;
+    color: #fff;
+    background: rgb(0 0 0 / 0.6);
+  }
+  .credits {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    padding: 6px 12px;
+    font-size: 13px;
     color: #fff;
     background: rgb(0 0 0 / 0.6);
   }
